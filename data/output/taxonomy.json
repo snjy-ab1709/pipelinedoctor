@@ -1,0 +1,119 @@
+{
+  "AUTH_FAILURE": {
+    "severity": "high",
+    "retryable": false,
+    "n_templates": 10,
+    "heldout_templates": [
+      "auth_spark_1",
+      "auth_sf_1"
+    ]
+  },
+  "PERMISSION_DENIED": {
+    "severity": "medium",
+    "retryable": false,
+    "n_templates": 10,
+    "heldout_templates": [
+      "perm_adf_1",
+      "perm_spark_1"
+    ]
+  },
+  "SCHEMA_DRIFT": {
+    "severity": "high",
+    "retryable": false,
+    "n_templates": 10,
+    "heldout_templates": [
+      "drift_spark_2",
+      "drift_dbt_2"
+    ]
+  },
+  "DATA_TYPE_MISMATCH": {
+    "severity": "medium",
+    "retryable": false,
+    "n_templates": 10,
+    "heldout_templates": [
+      "type_spark_2",
+      "type_kafka_1"
+    ]
+  },
+  "CONSTRAINT_VIOLATION": {
+    "severity": "medium",
+    "retryable": false,
+    "n_templates": 10,
+    "heldout_templates": [
+      "cons_sf_3",
+      "cons_dbt_3"
+    ]
+  },
+  "SOURCE_NOT_FOUND": {
+    "severity": "medium",
+    "retryable": true,
+    "n_templates": 10,
+    "heldout_templates": [
+      "src_af_2",
+      "src_adf_1"
+    ]
+  },
+  "TIMEOUT": {
+    "severity": "medium",
+    "retryable": true,
+    "n_templates": 10,
+    "heldout_templates": [
+      "to_kafka_1",
+      "to_af_1"
+    ]
+  },
+  "RESOURCE_EXHAUSTED": {
+    "severity": "high",
+    "retryable": true,
+    "n_templates": 10,
+    "heldout_templates": [
+      "res_spark_1",
+      "res_sf_2"
+    ]
+  },
+  "NETWORK_CONNECTIVITY": {
+    "severity": "high",
+    "retryable": true,
+    "n_templates": 10,
+    "heldout_templates": [
+      "net_spark_1",
+      "net_adf_1"
+    ]
+  },
+  "UPSTREAM_DEPENDENCY": {
+    "severity": "low",
+    "retryable": true,
+    "n_templates": 10,
+    "heldout_templates": [
+      "up_af_2",
+      "up_af_3"
+    ]
+  },
+  "SYNTAX_COMPILATION": {
+    "severity": "medium",
+    "retryable": false,
+    "n_templates": 10,
+    "heldout_templates": [
+      "syn_dbt_1",
+      "syn_sf_2"
+    ]
+  },
+  "CONCURRENCY_LOCK": {
+    "severity": "low",
+    "retryable": true,
+    "n_templates": 10,
+    "heldout_templates": [
+      "lock_kafka_1",
+      "lock_sf_1"
+    ]
+  },
+  "THROTTLING": {
+    "severity": "low",
+    "retryable": true,
+    "n_templates": 10,
+    "heldout_templates": [
+      "thr_af_2",
+      "thr_spark_1"
+    ]
+  }
+}

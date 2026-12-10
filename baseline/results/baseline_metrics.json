@@ -1,0 +1,18 @@
+{
+  "model": "tfidf_word+char_logreg",
+  "overall": {
+    "n": 1029,
+    "accuracy": 0.8222,
+    "macro_f1": 0.8198
+  },
+  "seen_templates": {
+    "n": 519,
+    "accuracy": 1.0,
+    "macro_f1": 1.0
+  },
+  "unseen_templates": {
+    "n": 510,
+    "accuracy": 0.6412,
+    "macro_f1": 0.6037
+  }
+}
