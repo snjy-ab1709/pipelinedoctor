@@ -21,10 +21,11 @@ Data engineers lose hours every week reading cryptic failures from Azure Data Fa
 
 | | Link |
 |---|---|
-| 📊 Dataset (Kaggle) | `https://www.kaggle.com/datasets/<you>/pipelinedoctor-logs` |
-| 📓 Training notebook (Kaggle) | `https://www.kaggle.com/code/<you>/pipelinedoctor-finetune` |
-| 🤗 Model | `https://huggingface.co/<you>/pipelinedoctor-qwen2.5-1.5b` |
-| 🚀 Demo | `https://huggingface.co/spaces/<you>/pipelinedoctor` |
+| 📊 Dataset (Kaggle) | https://www.kaggle.com/datasets/sanjay1728/pipelinedoctor-data-pipeline-failure-logs |
+| 📓 Training notebook (Kaggle) | https://www.kaggle.com/code/sanjay1728/pipelinedoctor-finetune |
+| 🤗 Model | https://huggingface.co/snjy1728/pipelinedoctor-qwen2.5-1.5b |
+| 🚀 Demo | https://huggingface.co/spaces/snjy1728/pipelinedoctor |
+| 💻 Code (GitHub) | https://github.com/snjy-ab1709/pipelinedoctor |
 
 ---
 

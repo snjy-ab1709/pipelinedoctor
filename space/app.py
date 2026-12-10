@@ -26,7 +26,7 @@ from sklearn.metrics.pairwise import cosine_similarity
 
 from pd_common import CATEGORIES, PLATFORMS, build_messages, parse_json
 
-MODEL_ID = os.environ.get("MODEL_ID", "your-hf-username/pipelinedoctor-qwen2.5-1.5b")
+MODEL_ID = os.environ.get("MODEL_ID", "snjy1728/pipelinedoctor-qwen2.5-1.5b")
 MOCK = os.environ.get("MOCK") == "1"
 MEMORY_DIR = "/data" if os.path.isdir("/data") and os.access("/data", os.W_OK) else "."
 MEMORY_PATH = os.path.join(MEMORY_DIR, "feedback.jsonl")

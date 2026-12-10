@@ -20,10 +20,10 @@ Data engineers spend hours every week reading cryptic failure logs from Azure Da
 
 ## Links
 
-- GitHub: `https://github.com/<you>/pipelinedoctor`
-- Kaggle: `https://www.kaggle.com/code/<you>/pipelinedoctor-finetune` (put the dataset link in the "Additional URL" field, or the other way round)
-- Hugging Face: `https://huggingface.co/<you>/pipelinedoctor-qwen2.5-1.5b`
-- Additional URL: the Hugging Face Space demo, or the Kaggle dataset
+- GitHub: https://github.com/snjy-ab1709/pipelinedoctor
+- Kaggle: https://www.kaggle.com/code/sanjay1728/pipelinedoctor-finetune
+- Hugging Face: https://huggingface.co/snjy1728/pipelinedoctor-qwen2.5-1.5b
+- Additional URL: https://www.kaggle.com/datasets/sanjay1728/pipelinedoctor-data-pipeline-failure-logs (dataset). Put the demo Space link https://huggingface.co/spaces/snjy1728/pipelinedoctor in the description if there's no other field.
 
 ---
 
@@ -42,10 +42,10 @@ For the Adaptive Intelligence Challenge by HackCulture, I built **PipelineDoctor
 📊 A keyword classifier scored 100% on error formats it had seen, but only 64% on new ones. That gap is exactly what the LLM is for. [add your fine-tuned result here]
 
 Try it, and break it with your own logs 👇
-🤗 Demo: <Space link>
-📦 Model: <HF link>
-📊 Dataset: <Kaggle link>
-💻 Code: <GitHub link>
+🤗 Demo: https://huggingface.co/spaces/snjy1728/pipelinedoctor
+📦 Model: https://huggingface.co/snjy1728/pipelinedoctor-qwen2.5-1.5b
+📊 Dataset: https://www.kaggle.com/datasets/sanjay1728/pipelinedoctor-data-pipeline-failure-logs
+💻 Code: https://github.com/snjy-ab1709/pipelinedoctor
 
 What error message has cost you the most hours? I'd like to add it to the dataset.
 
@@ -57,4 +57,4 @@ What error message has cost you the most hours? I'd like to add it to the datase
 
 Built PipelineDoctor 🩺: a 1.5B LLM fine-tuned to diagnose failed data pipelines (ADF, dbt, Snowflake, Kafka, Spark, Airflow). It returns the root cause and fix steps, and adapts from your corrections instantly.
 Dataset + model + demo 👇 #HackCulture #AdaptiveIntelligence
-<Space link>
+https://huggingface.co/spaces/snjy1728/pipelinedoctor

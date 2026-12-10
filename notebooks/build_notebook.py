@@ -45,7 +45,7 @@ os.environ["TOKENIZERS_PARALLELISM"] = "false"
 code("""
 # ---------------- configuration ----------------
 MODEL_ID      = "Qwen/Qwen2.5-1.5B-Instruct"   # try "Qwen/Qwen2.5-0.5B-Instruct" for a faster/cheaper run
-HF_USERNAME   = "your-hf-username"             # <-- change me
+HF_USERNAME   = "snjy1728"             # <-- change me
 HF_REPO       = f"{HF_USERNAME}/pipelinedoctor-qwen2.5-1.5b"
 MAX_LEN       = 1024       # tokens per training example
 EPOCHS        = 2

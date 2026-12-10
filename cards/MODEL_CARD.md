@@ -5,7 +5,6 @@ library_name: transformers
 pipeline_tag: text-generation
 language: [en]
 tags: [lora, peft, data-engineering, log-analysis, root-cause-analysis, dataops, structured-output]
-datasets: [<you>/pipelinedoctor-logs]
 ---
 
 # PipelineDoctor (Qwen2.5-1.5B, LoRA fine-tuned)
@@ -18,11 +17,11 @@ This model diagnoses failed data-pipeline logs from **Azure Data Factory, dbt, S
 from transformers import AutoTokenizer, AutoModelForCausalLM
 import json
 
-repo = "<you>/pipelinedoctor-qwen2.5-1.5b"
+repo = "snjy1728/pipelinedoctor-qwen2.5-1.5b"
 tok = AutoTokenizer.from_pretrained(repo)
 model = AutoModelForCausalLM.from_pretrained(repo, torch_dtype="auto", device_map="auto")
 
-SYSTEM = "<copy SYSTEM_PROMPT from src/pd_common.py in the GitHub repo>"
+SYSTEM = "<copy SYSTEM_PROMPT from src/pd_common.py: https://github.com/snjy-ab1709/pipelinedoctor>"
 log = "000904 (42000): SQL compilation error: error line 12 at position 7\ninvalid identifier 'DELIVERY_END'"
 msgs = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": "Pipeline log:\n" + log}]
 ids = tok.apply_chat_template(msgs, add_generation_prompt=True, return_tensors="pt").to(model.device)
@@ -34,7 +33,7 @@ Use the exact system prompt from the repo. The model was trained with it.
 
 ## Training
 
-- **Data:** PipelineDoctor dataset, about 3,600 training examples. It is synthetic, with 13 categories and 130 templates, and 20% of templates are held out for testing.
+- **Data:** PipelineDoctor dataset (https://www.kaggle.com/datasets/sanjay1728/pipelinedoctor-data-pipeline-failure-logs), about 3,600 training examples. It is synthetic, with 13 categories and 130 templates, and 20% of templates are held out for testing.
 - **Method:** LoRA (r=16, α=32, dropout 0.05) on the q, k, v, o, gate, up and down projections. 2 epochs, LR 2e-4 cosine, effective batch 16, fp16, one T4 GPU. Loss on answer tokens only.
 
 ## Evaluation (stratified 300-example test sample)
