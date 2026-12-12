@@ -23,8 +23,8 @@ Data engineers lose hours every week reading cryptic failures from Azure Data Fa
 |---|---|
 | 📊 Dataset (Kaggle) | https://www.kaggle.com/datasets/sanjay1728/pipelinedoctor-data-pipeline-failure-logs |
 | 📓 Training notebook (Kaggle) | https://www.kaggle.com/code/sanjay1728/pipelinedoctor-finetune |
-| 🤗 Model | https://huggingface.co/snjy1728/pipelinedoctor-qwen2.5-1.5b |
-| 🚀 Demo | https://huggingface.co/spaces/snjy1728/pipelinedoctor |
+| 🤗 Model | https://huggingface.co/Snjy1728/pipelinedoctor-qwen2.5-1.5b |
+| 🎬 Demo video | [results/PipelineDoctor_demo.mp4](results/PipelineDoctor_demo.mp4) |
 | 💻 Code (GitHub) | https://github.com/snjy-ab1709/pipelinedoctor |
 
 ---
@@ -33,7 +33,7 @@ Data engineers lose hours every week reading cryptic failures from Azure Data Fa
 
 There are two adaptation loops:
 
-1. **Fast loop (instant, no retraining).** When an engineer corrects a wrong diagnosis in the demo, the correction is stored in a case memory. For every new log, the most similar past corrections are retrieved (TF-IDF cosine ≥ 0.35) and given to the model as few-shot examples. The next similar failure is diagnosed correctly right away.
+1. **Fast loop (instant, no retraining).** When an engineer corrects a wrong diagnosis in the demo (see the demo video), the correction is stored in a case memory. For every new log, the most similar past corrections are retrieved (TF-IDF cosine ≥ 0.35) and given to the model as few-shot examples. The next similar failure is diagnosed correctly right away.
 2. **Slow loop (permanent).** Corrections are exported (`feedback.jsonl`), merged into the training data with `data/merge_feedback.py` (up-weighted ×3), and the model is fine-tuned again.
 
 The model also reports a **confidence score** (geometric-mean token probability). Low-confidence answers are flagged for human review, so engineers know when to check.
@@ -50,15 +50,36 @@ Categories: `AUTH_FAILURE`, `PERMISSION_DENIED`, `SCHEMA_DRIFT`, `DATA_TYPE_MISM
 
 ## Results
 
-Test set: 1,029 examples (519 with seen templates, 510 with **unseen** templates). The LLM is evaluated on a stratified sample of 300.
+Test set: 1,029 examples, about half with **unseen** templates (error formats never shown in training). The LLMs were evaluated on a stratified sample of 300 (150 seen, 150 unseen); the TF-IDF baseline on the full test set.
 
-| Model | Category acc (seen) | Category acc (**unseen**) | Root cause | Fix steps |
-|---|---|---|---|---|
-| TF-IDF + logistic regression (CPU) | 1.000 | **0.641** | ✗ | ✗ |
-| Qwen2.5-1.5B-Instruct, zero-shot | *fill in* | *fill in* | *fill in* | ✓ |
-| **PipelineDoctor (LoRA fine-tuned)** | *fill in* | *fill in* | *fill in* | ✓ |
+**Category accuracy**
 
-The classical baseline memorizes keywords. It is perfect on known phrasings but drops to 64% on unseen ones, and it fails on `SYNTAX_COMPILATION` (0% recall) and `AUTH_FAILURE` (8% recall). Other metrics reported in `metrics.json`: valid-JSON rate, platform / severity / retryable accuracy, root-cause token F1, and **entity recall** (does the answer name the actual table/column/file from the log?).
+| Model | Seen formats | **Unseen formats** |
+|---|---|---|
+| TF-IDF + logistic regression (CPU) | 100.0% | 64.1% |
+| Qwen2.5-1.5B-Instruct, zero-shot | 56.7% | 50.0% |
+| **PipelineDoctor (LoRA fine-tuned)** | **97.3%** | **78.7%** |
+
+**All metrics, base vs fine-tuned (unseen formats)**
+
+| Metric | Base | Fine-tuned |
+|---|---|---|
+| Valid JSON | 98.0% | 98.7% |
+| Category accuracy | 50.0% | **78.7%** |
+| Platform accuracy | 62.7% | **96.0%** |
+| Severity accuracy | 29.3% | **90.7%** |
+| Retry advice accuracy | 38.0% | **96.7%** |
+| Root-cause token F1 | 0.22 | 0.29 |
+| Entity recall (names the right object) | 0.35 | 0.31 |
+
+On seen formats, root-cause token F1 is 0.96 and entity recall 0.93.
+
+**Takeaways**
+- Fine-tuning lifts category accuracy on unseen error formats from 50% to 79%, well above the 64% keyword baseline, which only memorizes phrasings it has seen.
+- Severity and retry advice become reliable (91% and 97% on unseen formats, up from 29% and 38%).
+- **Honest weak spot:** on unseen formats, the root-cause sentence improves only slightly and names the exact object less often than the base model. The model tends to reuse the phrasing of training templates instead of extracting the new entity. That's the next thing to fix (more varied root-cause wording in the data, fewer epochs), and it is where the adaptive correction memory helps in practice.
+
+Full numbers: `results/metrics.json`.
 
 ## Training
 
@@ -76,7 +97,8 @@ data/merge_feedback.py       slow adaptation loop: merge corrections into traini
 baseline/baseline_tfidf.py   classical baseline + metrics
 src/pd_common.py             prompt, JSON parsing, metrics (shared everywhere)
 notebooks/pipelinedoctor_finetune.ipynb   Kaggle notebook: eval -> LoRA -> eval -> push to Hub
-space/                       Gradio demo with confidence + case memory
+space/                       Gradio demo with confidence + case memory (run locally, on Kaggle with share=True, or on a Hugging Face Space)
+results/                     metrics.json and the demo video
 ```
 
 ## Reproduce
@@ -92,6 +114,7 @@ python baseline/baseline_tfidf.py --data data/output
 
 - The training data is synthetic. Real logs are messier and include proprietary error codes. The adaptive loop is how the model closes that gap.
 - Fix steps are general guidance, not automated remediation. Always review before acting in production.
+- On error formats it has never seen, the category is usually right (79%), but the root-cause sentence is often generic. Check the named object against the log.
 - English logs only. Logs are truncated to 1,800 characters.
 
 ## License

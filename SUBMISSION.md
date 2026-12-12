@@ -14,37 +14,38 @@ Data engineers spend hours every week reading cryptic failure logs from Azure Da
 
 **Adaptive intelligence:** the model reports a confidence score and flags uncertain answers. When an engineer corrects a diagnosis, the correction goes into a case memory, and similar future logs retrieve it as few-shot context. The model adapts instantly, without retraining. Corrections are also exported and merged back into the training data for the next fine-tune (a continuous-learning loop).
 
-**Released:** dataset and training notebook on Kaggle, model and live Gradio demo on Hugging Face, and full reproducible code on GitHub.
+**Released:** dataset and training notebook on Kaggle, model on Hugging Face, a Gradio demo app and full reproducible code on GitHub, plus a demo video of the adaptive loop.
 
-*(Optionally add one sentence with your headline number after training, for example: "On unseen error templates, fine-tuning raised category accuracy from X% (base model) to Y%.")*
+**Results:** on error formats never seen in training, fine-tuning raised category accuracy from 50% (base model) to 79%, beating the 64% keyword baseline, and lifted severity accuracy from 29% to 91% and retry-advice accuracy from 38% to 97%. On known formats it reaches 97% category accuracy.
 
 ## Links
 
 - GitHub: https://github.com/snjy-ab1709/pipelinedoctor
 - Kaggle: https://www.kaggle.com/code/sanjay1728/pipelinedoctor-finetune
-- Hugging Face: https://huggingface.co/snjy1728/pipelinedoctor-qwen2.5-1.5b
-- Additional URL: https://www.kaggle.com/datasets/sanjay1728/pipelinedoctor-data-pipeline-failure-logs (dataset). Put the demo Space link https://huggingface.co/spaces/snjy1728/pipelinedoctor in the description if there's no other field.
+- Hugging Face: https://huggingface.co/Snjy1728/pipelinedoctor-qwen2.5-1.5b
+- Additional URL: https://www.kaggle.com/datasets/sanjay1728/pipelinedoctor-data-pipeline-failure-logs (dataset)
 
 ---
 
-# LinkedIn post (draft)
+# LinkedIn post (draft, plain text: LinkedIn does not support markdown)
 
 🩺 I taught a small LLM to debug data pipelines.
 
-If you work in data engineering, you know the 2 AM routine: a pipeline fails, and you're digging through ADF, dbt or Snowflake logs to work out *what* broke and *why*.
+If you work in data engineering, you know the 2 AM routine: a pipeline fails, and you're digging through ADF, dbt or Snowflake logs to work out what broke and why.
 
-For the Adaptive Intelligence Challenge by HackCulture, I built **PipelineDoctor**:
+For the Adaptive Intelligence Challenge by HackCulture, I built PipelineDoctor:
 
-🔹 **A new dataset:** ~5,100 labeled failure logs across ADF, dbt, Snowflake, Kafka, Spark and Airflow (13 failure types), with held-out error formats to test real generalization
-🔹 **A fine-tuned model:** Qwen2.5-1.5B with LoRA, trained on a single free Kaggle GPU, that returns the root cause, severity, retry advice and fix steps as JSON
-🔹 **It adapts:** correct a wrong answer once, and similar failures are diagnosed correctly right away, with no retraining. Corrections also feed the next training round.
+🔹 A new dataset: ~5,100 labeled failure logs across ADF, dbt, Snowflake, Kafka, Spark and Airflow (13 failure types), with held-out error formats to test real generalization
+🔹 A fine-tuned model: Qwen2.5-1.5B with LoRA, trained on a single free Kaggle GPU, that returns the root cause, severity, retry advice and fix steps as JSON
+🔹 It adapts: correct a wrong answer once, and similar failures are diagnosed correctly right away, with no retraining. Corrections also feed the next training round.
 
-📊 A keyword classifier scored 100% on error formats it had seen, but only 64% on new ones. That gap is exactly what the LLM is for. [add your fine-tuned result here]
+📊 The result: on error formats the model had never seen, accuracy went from 50% (base model) to 79% after fine-tuning. A keyword classifier managed only 64% there, even though it scored 100% on formats it had seen. Retry advice went from 38% to 97%.
 
-Try it, and break it with your own logs 👇
-🤗 Demo: https://huggingface.co/spaces/snjy1728/pipelinedoctor
-📦 Model: https://huggingface.co/snjy1728/pipelinedoctor-qwen2.5-1.5b
+🎬 The video shows the full loop: diagnose → spot a mistake → teach it → it adapts.
+
+📦 Model: https://huggingface.co/Snjy1728/pipelinedoctor-qwen2.5-1.5b
 📊 Dataset: https://www.kaggle.com/datasets/sanjay1728/pipelinedoctor-data-pipeline-failure-logs
+📓 Training notebook: https://www.kaggle.com/code/sanjay1728/pipelinedoctor-finetune
 💻 Code: https://github.com/snjy-ab1709/pipelinedoctor
 
 What error message has cost you the most hours? I'd like to add it to the dataset.
@@ -56,5 +57,5 @@ What error message has cost you the most hours? I'd like to add it to the datase
 # X / Twitter (optional)
 
 Built PipelineDoctor 🩺: a 1.5B LLM fine-tuned to diagnose failed data pipelines (ADF, dbt, Snowflake, Kafka, Spark, Airflow). It returns the root cause and fix steps, and adapts from your corrections instantly.
-Dataset + model + demo 👇 #HackCulture #AdaptiveIntelligence
-https://huggingface.co/spaces/snjy1728/pipelinedoctor
+Dataset + model + code 👇 #HackCulture #AdaptiveIntelligence
+https://huggingface.co/Snjy1728/pipelinedoctor-qwen2.5-1.5b

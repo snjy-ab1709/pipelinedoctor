@@ -26,7 +26,7 @@ from sklearn.metrics.pairwise import cosine_similarity
 
 from pd_common import CATEGORIES, PLATFORMS, build_messages, parse_json
 
-MODEL_ID = os.environ.get("MODEL_ID", "snjy1728/pipelinedoctor-qwen2.5-1.5b")
+MODEL_ID = os.environ.get("MODEL_ID", "Snjy1728/pipelinedoctor-qwen2.5-1.5b")
 MOCK = os.environ.get("MOCK") == "1"
 MEMORY_DIR = "/data" if os.path.isdir("/data") and os.access("/data", os.W_OK) else "."
 MEMORY_PATH = os.path.join(MEMORY_DIR, "feedback.jsonl")
@@ -35,16 +35,30 @@ MAX_SHOTS = 2
 LOW_CONFIDENCE = 0.80
 
 # ---------------------------------------------------------------- model
+# On Hugging Face, free accounts get ZeroGPU Spaces: a GPU is attached only while a
+# function decorated with @spaces.GPU runs. Outside HF (or in MOCK mode) the decorator
+# is a no-op and the model runs on CPU/GPU as available.
+try:
+    import spaces
+    ON_ZEROGPU = True
+    gpu = spaces.GPU(duration=60)
+except ImportError:
+    ON_ZEROGPU = False
+    def gpu(fn):
+        return fn
+
 tok = model = None
 if not MOCK:
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
+    use_cuda = ON_ZEROGPU or torch.cuda.is_available()
     tok = AutoTokenizer.from_pretrained(MODEL_ID)
     model = AutoModelForCausalLM.from_pretrained(
-        MODEL_ID, torch_dtype=torch.float16 if torch.cuda.is_available() else torch.float32)
-    model.to("cuda" if torch.cuda.is_available() else "cpu").eval()
+        MODEL_ID, torch_dtype=torch.float16 if use_cuda else torch.float32)
+    model.to("cuda" if use_cuda else "cpu").eval()
 
 
+@gpu
 def run_model(log, shots):
     """Returns (raw_text, confidence in [0,1])."""
     if MOCK:

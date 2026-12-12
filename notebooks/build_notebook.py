@@ -45,7 +45,7 @@ os.environ["TOKENIZERS_PARALLELISM"] = "false"
 code("""
 # ---------------- configuration ----------------
 MODEL_ID      = "Qwen/Qwen2.5-1.5B-Instruct"   # try "Qwen/Qwen2.5-0.5B-Instruct" for a faster/cheaper run
-HF_USERNAME   = "snjy1728"             # <-- change me
+HF_USERNAME   = "Snjy1728"             # <-- change me
 HF_REPO       = f"{HF_USERNAME}/pipelinedoctor-qwen2.5-1.5b"
 MAX_LEN       = 1024       # tokens per training example
 EPOCHS        = 2
@@ -191,10 +191,14 @@ for n, p in model.named_parameters():        # LoRA weights in fp32 so fp16 AMP 
         p.data = p.data.float()
 model.print_trainable_parameters()
 
+import math
+steps_per_epoch = math.ceil(len(train_ds) / (BATCH * GRAD_ACC))
+warmup = max(1, int(0.05 * steps_per_epoch * EPOCHS))   # int warmup_steps works on transformers 4.x and 5.x
+
 args = TrainingArguments(
     output_dir="ckpt", num_train_epochs=EPOCHS, learning_rate=LR,
     per_device_train_batch_size=BATCH, per_device_eval_batch_size=BATCH, gradient_accumulation_steps=GRAD_ACC,
-    lr_scheduler_type="cosine", warmup_ratio=0.05, weight_decay=0.0,
+    lr_scheduler_type="cosine", warmup_steps=warmup, weight_decay=0.0,
     fp16=True, logging_steps=10, eval_strategy="steps", eval_steps=100,
     save_strategy="no", report_to="none", seed=SEED, remove_unused_columns=False,
 )
@@ -261,7 +265,7 @@ tok.push_to_hub(HF_REPO + "-lora")
 
 # 2) merged full model (easy to use with plain transformers / the demo Space)
 merged = model.merge_and_unload()
-merged.push_to_hub(HF_REPO, commit_message="PipelineDoctor merged model", safe_serialization=True)
+merged.push_to_hub(HF_REPO, commit_message="PipelineDoctor merged model")
 tok.push_to_hub(HF_REPO)
 print("https://huggingface.co/" + HF_REPO)
 """)

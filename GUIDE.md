@@ -37,7 +37,7 @@ Each step says what to do and **what you're learning**.
    - **Accelerator → GPU T4 x2**.
    - **Internet → On**.
    - **Add-ons → Secrets** → add `HF_TOKEN` and paste your Hugging Face write token. Enable it for this notebook.
-3. In the config cell, set `HF_USERNAME = "snjy1728"`.
+3. In the config cell, set `HF_USERNAME = "Snjy1728"`.
 4. **Run All**. Order: base-model evaluation (~5–10 min) → training (~20–40 min) → evaluation → push to Hugging Face.
 5. When it finishes: **Save Version → Save & Run All (Commit)**, then make the notebook **Public**. That's your **Kaggle link**.
 
@@ -62,7 +62,7 @@ Each step says what to do and **what you're learning**.
 1. Open your model on Hugging Face → **Edit model card** → paste `cards/MODEL_CARD.md`. Fill in the numbers. Upload `training_curve.png` and `base_vs_finetuned.png` (from the Kaggle output) and embed them.
 2. Hugging Face → **New Space** → name `pipelinedoctor`, SDK **Gradio**, hardware **CPU basic (free)**.
 3. Upload everything in the `space/` folder: `app.py`, `pd_common.py`, `requirements.txt`, `README.md`.
-4. Space **Settings → Variables**: add `MODEL_ID` = `snjy1728/pipelinedoctor-qwen2.5-1.5b`.
+4. Space **Settings → Variables**: add `MODEL_ID` = `Snjy1728/pipelinedoctor-qwen2.5-1.5b`.
 5. Wait for the build, then test with the examples. Try the **"Wrong? Teach PipelineDoctor"** panel: save a correction and diagnose a similar log. You'll see "Adapted using 1 similar past correction". **That's the adaptive demo. Record it!**
 
    📘 **Learn:** the case memory is retrieval-augmented few-shot prompting. The model adapts without retraining. `data/merge_feedback.py` turns corrections into new training data, which is the slow loop.

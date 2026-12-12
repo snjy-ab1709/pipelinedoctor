@@ -1,0 +1,16 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "eval_n": 300,
+  "base": {
+    "overall": {"n": 300, "valid_json": 0.99, "category_acc": 0.5333, "platform_acc": 0.52, "severity_acc": 0.3033, "retryable_acc": 0.41, "root_cause_token_f1": 0.2304, "entity_recall": 0.3619, "has_fix_steps": 0.99},
+    "seen_templates": {"n": 150, "valid_json": 1.0, "category_acc": 0.5667, "platform_acc": 0.4133, "severity_acc": 0.3133, "retryable_acc": 0.44, "root_cause_token_f1": 0.239, "entity_recall": 0.3729, "has_fix_steps": 1.0},
+    "unseen_templates": {"n": 150, "valid_json": 0.98, "category_acc": 0.5, "platform_acc": 0.6267, "severity_acc": 0.2933, "retryable_acc": 0.38, "root_cause_token_f1": 0.2217, "entity_recall": 0.3492, "has_fix_steps": 0.98},
+    "seconds": 121.0
+  },
+  "finetuned": {
+    "overall": {"n": 300, "valid_json": 0.9933, "category_acc": 0.88, "platform_acc": 0.98, "severity_acc": 0.9533, "retryable_acc": 0.9833, "root_cause_token_f1": 0.6202, "entity_recall": 0.6409, "has_fix_steps": 0.9933},
+    "seen_templates": {"n": 150, "valid_json": 1.0, "category_acc": 0.9733, "platform_acc": 1.0, "severity_acc": 1.0, "retryable_acc": 1.0, "root_cause_token_f1": 0.955, "entity_recall": 0.928, "has_fix_steps": 1.0},
+    "unseen_templates": {"n": 150, "valid_json": 0.9867, "category_acc": 0.7867, "platform_acc": 0.96, "severity_acc": 0.9067, "retryable_acc": 0.9667, "root_cause_token_f1": 0.2855, "entity_recall": 0.3116, "has_fix_steps": 0.9867},
+    "seconds": 213.7
+  }
+}
